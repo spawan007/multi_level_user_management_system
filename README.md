@@ -1,19 +1,10 @@
 # Multi-Level User Management System
-
-Objective: Secure MEAN stack app with authentication, hierarchy, balance transfer, and admin features.
-
 ## Setup
 
-1. Backend:
-   - cd backend
+1. Frontend
+      Backend:
    - npm install
-   - cp .env.example .env (fill MONGO_URI, JWT_SECRET, RECAPTCHA_SECRET)
-   - npm start (runs on port 3000)
-
-2. Frontend:
-   - cd frontend
-   - npm install
-   - ng serve (runs on port 4200)
+   - npm start (fronten run on 4200 and backend run on 3000)
 
 ## Initial Setup
 - Register admin: POST /api/auth/register with { "username": "admin", "password": "pass", "role": "admin" }
@@ -28,12 +19,14 @@ Objective: Secure MEAN stack app with authentication, hierarchy, balance transfe
 
 ## API Docs
 Import postman_collection.json for endpoints.
-
-(Optional) Demo video: Not included.
+Postman collection inside the backend folder.
 
 ## Environment Variable (.env)
 ```
+MONGO_URI=mongodb://localhost:27017/mlums
+JWT_SECRET=mlums_interview
 SITE_ID=6LcQfkUsAAAAALKL_SRkaS0JCWrQDPwHeLnNh8kj
 SECRET_KEY=6LcQfkUsAAAAABuq1_8fIFbLpc5U02XjeZFC1GJr
 RECATCH_URL=https://www.google.com/recaptcha/admin/site/742751760
+PORT=3000
 ```

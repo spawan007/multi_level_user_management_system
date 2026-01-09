@@ -33,7 +33,7 @@ export class Login {
     console.log('data', {
       username: this.username,
       password: this.password,
-      captcha: this.captchaToken
+      captchaToken: this.captchaToken
     });
     // this.router.navigate(['/dashboard']);
     this.authService

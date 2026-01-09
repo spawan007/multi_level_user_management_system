@@ -1,0 +1,16 @@
+<div class="container">
+  <table>
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Balance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of summary">
+        <td>{{user.username}}</td>
+        <td>{{user.balance}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

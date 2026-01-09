@@ -1,17 +1,52 @@
-<div class="container">
-    <h1>Welcome, {{user?.username}}</h1>
-    <p>Balance: {{balance}}</p>
+<div class="dashboard-container" *ngIf="!loading; else loadingTemplate">
+
+  <h1 class="dashboard-title">
+    Welcome, {{ user?.username }}
+  </h1>
+
+  <div class="balance-card">
+    <span class="balance-label">Current Balance</span>
+    <span class="balance-amount">₹ {{ balance }}</span>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <!-- ADMIN SECTION -->
     <ng-container *ngIf="isAdmin">
-        <input type="number" #rechargeAmount placeholder="Recharge Amount">
-        <button (click)="recharge(rechargeAmount.value)">Recharge Self</button>
-        <br>
-        <a routerLink="/admin-downline">View Next-Level Users & Downline</a><br>
-        <a routerLink="/admin-credit">Credit Balance to Any User</a><br>
-        <a routerLink="/admin-summary">View Balance Summary</a><br>
+      <div class="dashboard-card admin-card">
+        <h3>Admin Actions</h3>
+
+        <div class="recharge-box">
+          <input type="number" #rechargeAmount placeholder="Recharge Amount" />
+          <button
+            class="primary-btn"
+            (click)="recharge(rechargeAmount.value)">
+            Recharge Self
+          </button>
+        </div>
+
+        <!-- <a routerLink="/admin_credit" class="link-btn">Credit User Balance</a> -->
+        <a routerLink="/admin_summary" class="link-btn">Balance Summary</a>
+      </div>
     </ng-container>
-    <a routerLink="/create_user">Create Next-Level User</a><br>
-    <a routerLink="/transfer_balance">Transfer Balance</a><br>
-    <a routerLink="/statement">View Balance Statement</a><br>
-    <a routerLink="/downline">View Downline Hierarchy</a><br>
-    <button (click)="logout()">Logout</button>
+
+    <!-- USER SECTION (ALWAYS VISIBLE) -->
+    <div class="dashboard-card">
+      <h3>User Actions</h3>
+      <a routerLink="/create_user" class="link-btn">Create Next-Level User</a>
+      <a routerLink="/transfer_balance" class="link-btn">Transfer Balance</a>
+      <a routerLink="/statement" class="link-btn">Balance Statement</a>
+      <a routerLink="/downline" class="link-btn">Downline Hierarchy</a>
+    </div>
+
+  </div>
+
+  <button class="logout-btn" (click)="logout()">Logout</button>
 </div>
+
+<ng-template #loadingTemplate>
+  <div class="dashboard-loading">
+    <div class="spinner"></div>
+    <p>Loading dashboard...</p>
+  </div>
+</ng-template>

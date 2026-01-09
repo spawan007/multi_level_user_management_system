@@ -12,19 +12,27 @@ export class UserService {
   constructor(private http: HttpClient) { }
 
   createChild(username: string, password: string): Observable<any> {
-    return this.http.post(API_URL + '/create-child', { username, password });
+    return this.http.post(API_URL + '/create-child', { username, password }, { withCredentials: true });
   }
 
   getDownline(): Observable<any> {
-    return this.http.get(API_URL + '/downline');
+    return this.http.get(API_URL + '/downline', { withCredentials: true });
   }
 
   changePassword(id: string, newPassword: string): Observable<any> {
-    return this.http.post(API_URL + '/change-password/' + id, { newPassword });
+    return this.http.post(API_URL + '/change-password/' + id, { newPassword }, { withCredentials: true });
   }
 
-  getMe(): Observable<any> {
-    return this.http.get(API_URL + '/me');
+  getMe() {
+    console.log('getMe() called');
+
+    return this.http.get<any>(`${API_URL}/me`, {
+      headers: {
+        'Cache-Control': 'no-cache',
+        'Pragma': 'no-cache'
+      },
+      withCredentials: true
+    });
   }
-  
+
 }

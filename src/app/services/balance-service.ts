@@ -12,15 +12,15 @@ export class BalanceService {
   constructor(private http: HttpClient) { }
 
   recharge(amount: number): Observable<any> {
-    return this.http.post(API_URL + '/recharge', { amount });
+    return this.http.post(API_URL + '/recharge', { amount }, { withCredentials: true });
   }
 
   credit(toId: string, amount: number): Observable<any> {
-    return this.http.post(API_URL + '/credit', { toId, amount });
+    return this.http.post(API_URL + '/credit', { toId, amount }, { withCredentials: true });
   }
 
   getStatement(): Observable<any> {
-    return this.http.get(API_URL + '/statement');
+    return this.http.get(API_URL + '/statement', { withCredentials: true });
   }
   
 }
