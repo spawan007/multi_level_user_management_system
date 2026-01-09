@@ -1,0 +1,17 @@
+<div class="container">
+    <h1>Welcome, {{user?.username}}</h1>
+    <p>Balance: {{balance}}</p>
+    <ng-container *ngIf="isAdmin">
+        <input type="number" #rechargeAmount placeholder="Recharge Amount">
+        <button (click)="recharge(rechargeAmount.value)">Recharge Self</button>
+        <br>
+        <a routerLink="/admin-downline">View Next-Level Users & Downline</a><br>
+        <a routerLink="/admin-credit">Credit Balance to Any User</a><br>
+        <a routerLink="/admin-summary">View Balance Summary</a><br>
+    </ng-container>
+    <a routerLink="/create_user">Create Next-Level User</a><br>
+    <a routerLink="/transfer_balance">Transfer Balance</a><br>
+    <a routerLink="/statement">View Balance Statement</a><br>
+    <a routerLink="/downline">View Downline Hierarchy</a><br>
+    <button (click)="logout()">Logout</button>
+</div>

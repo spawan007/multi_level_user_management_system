@@ -1,0 +1,10 @@
+<ul>
+    <li *ngFor="let user of downline">
+        {{user.username}}
+        <ul *ngIf="user.children && user.children.length > 0">
+            <li *ngFor="let child of user.children">
+                {{child.username}}
+            </li>
+        </ul>
+    </li>
+</ul>

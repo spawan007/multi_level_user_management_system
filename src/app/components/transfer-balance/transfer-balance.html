@@ -1,0 +1,9 @@
+<div>
+  <form (ngSubmit)="onSubmit()">
+    <select [(ngModel)]="selectedUserId">
+      <option *ngFor="let user of nextLevelUsers" [value]="user._id">{{user.username}}</option>
+    </select>
+    <input type="number" [(ngModel)]="amount" placeholder="Amount" name="Amount" required>
+    <button type="submit">Transfer</button>
+  </form>
+</div>

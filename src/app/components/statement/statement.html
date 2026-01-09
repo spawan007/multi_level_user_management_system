@@ -1,0 +1,20 @@
+<div class="container">
+    <table>
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>From/To</th>
+                <th>Amount</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let tx of transactions">
+                <td>{{ tx.from._id === user._id ? 'Debit' : 'Credit' }}</td>
+                <td>{{ tx.from._id === user._id ? 'To ' + tx.to.username : 'From ' + tx.from.username }}</td>
+                <td>{{tx.amount}}</td>
+                <td>{{tx.timestamp }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

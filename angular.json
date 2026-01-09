@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "c38e3efa-9a34-4acd-b03c-25024badbfce"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -62,7 +63,12 @@
               "buildTarget": "frontend:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "allowedHosts": [
+              "7b5c269e3dfb.ngrok-free.app"
+            ]
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"
