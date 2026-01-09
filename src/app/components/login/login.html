@@ -1,11 +1,14 @@
 <div class="login_section">
+    <h1>Login</h1>
     <form (ngSubmit)="onSubmit()">
         <input name="username" [(ngModel)]="username" placeholder="Username" required />
 
         <input type="password" name="password" [(ngModel)]="password" placeholder="Password" required />
 
-        <re-captcha siteKey="6LcQfkUsAAAAALKL_SRkaS0JCWrQDPwHeLnNh8kj" (resolved)="onCaptchaResolved($event)">
-        </re-captcha>
+        <div class="captcha_block">
+            <re-captcha siteKey="6LcQfkUsAAAAALKL_SRkaS0JCWrQDPwHeLnNh8kj" (resolved)="onCaptchaResolved($event)">
+            </re-captcha>
+        </div>
 
         <button type="submit">
             Login

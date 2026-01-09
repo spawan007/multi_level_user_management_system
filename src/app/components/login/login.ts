@@ -30,7 +30,12 @@ export class Login {
       return;
     }
 
-    this.router.navigate(['/dashboard']);
+    console.log('data', {
+      username: this.username,
+      password: this.password,
+      captcha: this.captchaToken
+    });
+    // this.router.navigate(['/dashboard']);
     this.authService
       .login(this.username, this.password, this.captchaToken)
       .subscribe({
