@@ -1,7 +1,11 @@
-<div>
-  <form (ngSubmit)="onSubmit()">
-    <input [(ngModel)]="username" placeholder="Username"  name="username" required>
-    <input type="password" [(ngModel)]="password" placeholder="Password" name="Password" required>
+<div class="user-form-wrapper">
+  <form class="user-form" (ngSubmit)="onSubmit()">
+    <h2>Create User</h2>
+
+    <input [(ngModel)]="username" placeholder="Username" name="username" required />
+
+    <input type="password" [(ngModel)]="password" placeholder="Password" name="password" required />
+
     <button type="submit">Create User</button>
   </form>
 </div>

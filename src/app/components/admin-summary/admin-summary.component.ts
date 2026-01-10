@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './admin-summary.component.css'
 })
 export class AdminSummaryComponent {
-summary: any[] = [];
+  summary: any[] = [];
 
   constructor(
     private adminService: AdminService,
@@ -20,7 +20,7 @@ summary: any[] = [];
   ngOnInit() {
     this.adminService.getSummary().subscribe(summary => {
       this.summary = summary;
-       this.cdr.detectChanges();
+      this.cdr.detectChanges();
     });
   }
 }

@@ -3,6 +3,8 @@
 
 1. Frontend
       Backend:
+   - Install nvm (Node version manager)
+      - Install version 20 of node
    - npm install
    - npm start (fronten run on 4200 and backend run on 3000)
 

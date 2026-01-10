@@ -60,7 +60,7 @@ export class Dashboard implements OnInit {
 
     this.balanceService.recharge(numericAmount).subscribe(() => {
       this.balance += numericAmount;
-      this.cdr.markForCheck(); 
+      this.cdr.markForCheck();
     });
   }
 
